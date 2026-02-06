@@ -1,0 +1,175 @@
+<!DOCTYPE html>  <html>  
+<head>  
+    <title>TourEase – Tourist Companion</title>  
+    <style>  
+        body {  
+            margin: 0;  
+            font-family: Arial, sans-serif;  
+            background: #f4f6f8;  
+        }  header {  
+        background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1350&q=80') center/cover;  
+        height: 300px;  
+        color: white;  
+        text-align: center;  
+        padding-top: 100px;  
+    }  
+
+    select {  
+        padding: 10px;  
+        font-size: 16px;  
+        margin: 20px;  
+    }  
+
+    section {  
+        padding: 30px;  
+    }  
+
+    h2 {  
+        text-align: center;  
+        color: #2c3e50;  
+    }  
+
+    .card-container {  
+        display: flex;  
+        justify-content: center;  
+        flex-wrap: wrap;  
+    }  
+
+    .card {  
+        background: white;  
+        width: 250px;  
+        margin: 15px;  
+        border-radius: 10px;  
+        padding: 15px;  
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);  
+        text-align: center;  
+    }  
+
+    .card img {  
+        width: 100%;  
+        height: 150px;  
+        border-radius: 8px;  
+        object-fit: cover;  
+    }  
+
+    .rating {  
+        color: #f1c40f;  
+    }  
+
+    footer {  
+        background: #2c3e50;  
+        color: white;  
+        text-align: center;  
+        padding: 15px;  
+    }  
+</style>
+
+</head>  <body>  <header>  
+    <h1>TourEase</h1>  
+    <p>One Platform for Tourist Travel, Stay & Food</p>  
+</header>  <div style="text-align:center;">  
+    <select id="city" onchange="loadCity()">  
+        <option value="">Select City</option>  
+        <option value="chennai">Chennai</option>  
+        <option value="bangalore">Bangalore</option>  
+    </select>  
+</div>  <div id="content"></div>  <footer>  
+    © 2025 TourEase | Tourist Support Platform  
+</footer>  <script>  
+function loadCity() {  
+    let city = document.getElementById("city").value;  
+    let content = document.getElementById("content");  
+  
+    if(city === "") {  
+        content.innerHTML = "";  
+        return;  
+    }  
+  
+    // ✅ Same 6 images for both Chennai and Bangalore  
+    let img1 = "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80";  
+    let img2 = "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80";  
+    let img3 = "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80";  
+    let img4 = "https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=800&q=80";  
+    let img5 = "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80";  
+    let img6 = "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80";  
+  
+    if(city === "chennai") {  
+        content.innerHTML = `  
+        <!-- TOURIST SPOTS -->  
+        <section>  
+            <h2>📍 Chennai Tourist Spots</h2>  
+            <div class="card-container">  
+                <div class="card"><img src="${img1}" alt="Kapaleeshwarar Temple"><h3>Kapaleeshwarar Temple</h3></div>  
+                <div class="card"><img src="${img2}" alt="Marina Beach"><h3>Marina Beach</h3></div>  
+            </div>  
+        </section>  
+  
+        <!-- HOTELS -->  
+        <section>  
+            <h2>🏨 Chennai Hotels</h2>  
+            <div class="card-container">  
+                <div class="card"><img src="${img3}" alt="City Guest House"><h3>City Guest House</h3></div>  
+                <div class="card"><img src="${img4}" alt="Comfort Inn"><h3>Comfort Inn</h3></div>  
+            </div>  
+        </section>  
+  
+        <!-- RESTAURANTS -->  
+        <section>  
+            <h2>🍴 Chennai Restaurants</h2>  
+            <div class="card-container">  
+                <div class="card"><img src="${img5}" alt="Local Spice"><h3>Local Spice</h3></div>  
+                <div class="card"><img src="${img6}" alt="City Bites"><h3>City Bites</h3></div>  
+            </div>  
+        </section>  
+  
+        <!-- TRANSPORT -->  
+        <section>  
+            <h2>🚕 Transport Options</h2>  
+            <div class="card-container">  
+                <div class="card"><h3>Auto</h3><p>Fare: ₹15/km</p><p class="rating">⭐⭐⭐</p></div>  
+                <div class="card"><h3>Car</h3><p>Fare: ₹25/km</p><p class="rating">⭐⭐⭐⭐</p></div>  
+            </div>  
+        </section>`;  
+    }  
+  
+    if(city === "bangalore") {  
+        content.innerHTML = `  
+        <!-- TOURIST SPOTS -->  
+        <section>  
+            <h2>📍 Bangalore Tourist Spots</h2>  
+            <div class="card-container">  
+                <div class="card"><img src="${img1}" alt="Lalbagh Botanical Garden"><h3>Lalbagh Botanical Garden</h3></div>  
+                <div class="card"><img src="${img2}" alt="Bangalore Palace"><h3>Bangalore Palace</h3></div>  
+            </div>  
+        </section>  
+  
+        <!-- HOTELS -->  
+        <section>  
+            <h2>🏨 Bangalore Hotels</h2>  
+            <div class="card-container">  
+                <div class="card"><img src="${img3}" alt="Royal Stay"><h3>Royal Stay</h3></div>  
+                <div class="card"><img src="${img4}" alt="Urban Comfort"><h3>Urban Comfort</h3></div>  
+            </div>  
+        </section>  
+  
+        <!-- RESTAURANTS -->  
+        <section>  
+            <h2>🍴 Bangalore Restaurants</h2>  
+            <div class="card-container">  
+                <div class="card"><img src="${img5}" alt="The Spicy Hub"><h3>The Spicy Hub</h3></div>  
+                <div class="card"><img src="${img6}" alt="Coffee & Dine"><h3>Coffee & Dine</h3></div>  
+            </div>  
+        </section>  
+  
+        <!-- TRANSPORT -->  
+        <section>  
+            <h2>🚕 Transport Options</h2>  
+            <div class="card-container">  
+                <div class="card"><h3>Auto</h3><p>Fare: ₹18/km</p><p class="rating">⭐⭐⭐</p></div>  
+                <div class="card"><h3>Car</h3><p>Fare: ₹28/km</p><p class="rating">⭐⭐⭐⭐</p></div>  
+            </div>  
+        </section>`;  
+    }  
+}  
+</script>  </body>  
+</html>  
